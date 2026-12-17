@@ -4,10 +4,6 @@ import json
 import numpy as np
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def norm(x, center=False, eps=0.0):
     """Unit-gain normalization, with optional centering."""
     y = x - x.mean() if center else x
@@ -20,8 +16,7 @@ def v1():
 
     def block(a, serial):
         u = x + a
-        # TODO z · See README.md for the exercise.
-        z = todo("z")
+        z = norm(u if serial else x)
         return u + np.array([z[1], 0.])
 
     def change(serial):
